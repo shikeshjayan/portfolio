@@ -1,0 +1,76 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "permissions": [
+    // READ
+    { "action": "read", "resource": "*", "effect": "allow" },
+    { "action": "read", "resource": "*.env", "effect": "deny" },
+    { "action": "read", "resource": "*.env.*", "effect": "deny" },
+    { "action": "read", "resource": "*.env.example", "effect": "allow" },
+
+    // EDIT
+    { "action": "edit", "resource": "*", "effect": "allow" },
+    { "action": "edit", "resource": ".opencode/TASK_SPEC.md", "effect": "deny" },
+    { "action": "edit", "resource": ".opencode/docs/PRD.md", "effect": "deny" },
+    { "action": "edit", "resource": ".opencode/docs/ARCHITECTURE.md", "effect": "deny" },
+    { "action": "edit", "resource": ".opencode/docs/DESIGN.md", "effect": "deny" },
+    { "action": "edit", "resource": ".opencode/docs/RULES.md", "effect": "deny" },
+    { "action": "edit", "resource": ".opencode/docs/SKILLS.md", "effect": "deny" },
+    { "action": "edit", "resource": "opencode.jsonc", "effect": "deny" },
+    { "action": "edit", "resource": "*.env", "effect": "deny" },
+    { "action": "edit", "resource": "*.env.*", "effect": "deny" },
+    { "action": "edit", "resource": "*.env.example", "effect": "allow" },
+
+    // SHELL: default ask (first in shell section)
+    { "action": "shell", "resource": "*", "effect": "ask" },
+
+    // SHELL: allow
+    { "action": "shell", "resource": "pnpm *", "effect": "allow" },
+    { "action": "shell", "resource": "git status *", "effect": "allow" },
+    { "action": "shell", "resource": "git diff *", "effect": "allow" },
+    { "action": "shell", "resource": "git log *", "effect": "allow" },
+    { "action": "shell", "resource": "date *", "effect": "allow" },
+
+    // SHELL: ask
+    { "action": "shell", "resource": "git add *", "effect": "ask" },
+    { "action": "shell", "resource": "git checkout *", "effect": "ask" },
+    { "action": "shell", "resource": "git switch *", "effect": "ask" },
+    { "action": "shell", "resource": "git branch *", "effect": "ask" },
+    { "action": "shell", "resource": "curl *", "effect": "ask" },
+
+    // SHELL: deny (pnpm bypass first, then git history, then rm)
+    { "action": "shell", "resource": "pnpm exec *", "effect": "deny" },
+    { "action": "shell", "resource": "pnpm dlx *", "effect": "deny" },
+    { "action": "shell", "resource": "pnpm * exec *", "effect": "deny" },
+    { "action": "shell", "resource": "pnpm * dlx *", "effect": "deny" },
+
+    { "action": "shell", "resource": "git commit *", "effect": "deny" },
+    { "action": "shell", "resource": "git -C * commit *", "effect": "deny" },
+    { "action": "shell", "resource": "git -c * commit *", "effect": "deny" },
+    { "action": "shell", "resource": "git push *", "effect": "deny" },
+    { "action": "shell", "resource": "git -C * push *", "effect": "deny" },
+    { "action": "shell", "resource": "git -c * push *", "effect": "deny" },
+    { "action": "shell", "resource": "git reset *", "effect": "deny" },
+    { "action": "shell", "resource": "git -C * reset *", "effect": "deny" },
+    { "action": "shell", "resource": "git -c * reset *", "effect": "deny" },
+    { "action": "shell", "resource": "git rebase *", "effect": "deny" },
+    { "action": "shell", "resource": "git -C * rebase *", "effect": "deny" },
+    { "action": "shell", "resource": "git -c * rebase *", "effect": "deny" },
+    { "action": "shell", "resource": "git merge *", "effect": "deny" },
+    { "action": "shell", "resource": "git -C * merge *", "effect": "deny" },
+    { "action": "shell", "resource": "git -c * merge *", "effect": "deny" },
+    { "action": "shell", "resource": "git stash *", "effect": "deny" },
+    { "action": "shell", "resource": "git -C * stash *", "effect": "deny" },
+    { "action": "shell", "resource": "git -c * stash *", "effect": "deny" },
+    { "action": "shell", "resource": "git tag *", "effect": "deny" },
+    { "action": "shell", "resource": "git -C * tag *", "effect": "deny" },
+    { "action": "shell", "resource": "git -c * tag *", "effect": "deny" },
+    { "action": "shell", "resource": "git revert *", "effect": "deny" },
+    { "action": "shell", "resource": "git -C * revert *", "effect": "deny" },
+    { "action": "shell", "resource": "git -c * revert *", "effect": "deny" },
+    { "action": "shell", "resource": "git cherry-pick *", "effect": "deny" },
+    { "action": "shell", "resource": "git -C * cherry-pick *", "effect": "deny" },
+    { "action": "shell", "resource": "git -c * cherry-pick *", "effect": "deny" },
+
+    { "action": "shell", "resource": "rm *", "effect": "deny" }
+  ]
+}
